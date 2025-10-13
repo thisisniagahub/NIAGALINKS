@@ -5,6 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Head from 'next/head';
 import { useSession } from 'next-auth/react';
+import { NiagaLinksModernLogo, NiagaLinksTextLogo } from '@/components/utils/niagalinks-logo';
+import AnimatedNiagaLogo from '@/components/utils/animated-logo';
 
 export const metadata = {
   title: 'NIAGALINKS',
@@ -167,10 +169,10 @@ const Home = () => {
                 aria-label="Global"
               >
                 <Link
-                  className="flex items-center gap-2 font-bold text-xl"
+                  className="flex items-center gap-2"
                   href="/"
                 >
-                  <h3 className="lg:block">NIAGALINKS</h3>
+                  <NiagaLinksModernLogo size="large" className="hover:opacity-90 transition-opacity" />
                 </Link>
 
                 <div className="relative items-center w-28 z-10 md:absolute md:inset-y-0 md:right-0">
@@ -199,12 +201,17 @@ const Home = () => {
                 </a>
               </div>
               <div className="text-center">
+                {/* Animated Logo */}
+                <div className="flex justify-center mb-8">
+                  <AnimatedNiagaLogo className="transform scale-90 md:scale-100" />
+                </div>
+                
                 <h1 className="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl md:text-6xl">
                   <span className="block">The free & opensource</span>
-                  <span className="hero-title block ">link in bio tool</span>
+                  <span className="hero-title block bg-gradient-to-r from-red-400 via-teal-400 to-blue-400 bg-clip-text text-transparent">link in bio tool</span>
                 </h1>
                 <p className="max-w-md mx-auto mt-3 text-base text-gray-500 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
-                  NIAGALINKS is an opensource link in bio tool that helps you
+                  <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-700">NIAGALINKS</span> is an opensource link in bio tool that helps you
                   easily manage your links, transforming your online presence.
                 </p>
               </div>

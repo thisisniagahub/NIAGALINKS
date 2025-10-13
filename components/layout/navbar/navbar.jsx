@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Wand, Link2, BarChart, CircleDot, Settings2 } from 'lucide-react';
+import { Link2, BarChart, CircleDot, Settings2 } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import UserAccountNavDesktop from '@/components/utils/usernavbutton-desktop';
 import ShareButton from '@/components/utils/share-button';
 import SiteHeader from './main-nav';
 import ShareModal from '@/components/shared/modals/share-modal';
 import React from 'react';
+import { NiagaLinksModernLogo } from '@/components/utils/niagalinks-logo';
 
 const items = [
   {
@@ -41,7 +42,9 @@ const Navbar = ({ showName = false, isHomePage = true }) => {
       <header className=" z-40 top-0 w-[100vw] border-b border-b-slate-200 bg-white">
         <div className="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
           <div className="flex gap-6 items-center">
-            <Wand color="black" size={30} />
+            <Link href="/">
+              <NiagaLinksModernLogo size="medium" className="cursor-pointer hover:opacity-90 transition-opacity" />
+            </Link>
             <div className="hidden sm:flex sm:items-center sm:space-x-6">
               {!showName ? (
                 items.map((item) => (
