@@ -18,7 +18,7 @@
     "format:check": "prettier --check .",
     "analyze": "ANALYZE=true npm run build",
     "postinstall": "prisma generate",
-    "prepare": "husky install",
+    "prepare": "node -e \"if (process.env.NODE_ENV !== 'production' && !process.env.CI) { require('child_process').execSync('husky install') }\"",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
