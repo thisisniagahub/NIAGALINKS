@@ -1,0 +1,130 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+  relationMode = "prisma"
+
+}
+
+model User {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  name           String?
+  handle         String?   @unique
+  bio            String?
+  image          String?  
+  email          String?   @unique
+  emailVerified  DateTime?
+  totalViews     Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  links          Link[]
+  linksLocation String?   @default("top")
+  themePalette   Json?     @default("{\"name\": \"Light\", \"palette\": [\"#FFFFFF\", \"#F2F2F2\", \"#1F2937\", \"#6170F8\"]}")
+  buttonStyle    String    @default("rounded-md")
+  accounts       Account[]
+  
+  // Advanced features
+  qrCodeStyle    Json?     @default("{\"fgColor\": \"#000000\", \"bgColor\": \"#FFFFFF\", \"logo\": null}")
+  customDomain   String?
+  isPremium      Boolean   @default(false)
+
+  @@unique([handle, email])
+}
+
+
+model Account {
+  id                 String  @id @default(cuid()) @map("_id")
+  userId             String @db.ObjectId
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?
+  access_token       String?
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?
+  session_state      String?
+  oauth_token_secret String?
+  oauth_token        String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+
+model Link {
+      id         String     @id @default(auto()) @map("_id") @db.ObjectId
+      title      String
+      url        String
+      description String?
+      archived   Boolean    @default(false)
+      order       Int
+      isSocial   Boolean    @default(false)
+      
+      // Analytics
+      clicks      Int       @default(0)
+      uniqueClicks Int      @default(0)
+      qrScans     Int       @default(0)
+      
+      // Scheduling
+      startDate   DateTime?
+      endDate     DateTime?
+      isScheduled Boolean   @default(false)
+      
+      // Smart Rules
+      geoTargeting Json?    // {countries: ["US", "UK"], cities: ["New York"]}
+      deviceTargeting Json? // {devices: ["mobile", "desktop"], browsers: ["chrome"]}
+      clickLimit   Int?
+      isPasswordProtected Boolean @default(false)
+      password     String?
+      
+      // QR Code
+      qrCodeData   String?
+      qrCodeStyle  Json?
+      
+      // Timestamps
+      createdAt   DateTime  @default(now())
+      updatedAt   DateTime  @updatedAt
+      
+      userId      String    @db.ObjectId
+      user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+      
+      clickEvents ClickEvent[]
+      
+      @@index(userId)
+      @@index(isScheduled)
+      @@index(startDate)
+      @@index(endDate)
+}
+
+model ClickEvent {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  linkId      String   @db.ObjectId
+  link        Link     @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  
+  // Tracking data
+  country     String?
+  city        String?
+  device      String?
+  browser     String?
+  os          String?
+  referrer    String?
+  ipAddress   String?
+  isUnique    Boolean  @default(false)
+  fromQR      Boolean  @default(false)
+  
+  timestamp   DateTime @default(now())
+  
+  @@index(linkId)
+  @@index(timestamp)
+  @@index(country)
+  @@index(device)
+}
+
+
