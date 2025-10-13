@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
-import { supabase } from '@/lib/supabase';
 import LoadingDots from '@/components/utils/loading-dots';
 
 export default function AuthCallback() {
@@ -9,6 +8,16 @@ export default function AuthCallback() {
   useEffect(() => {
     const handleCallback = async () => {
       try {
+        // Check if Supabase is available
+        if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+          // Redirect to login if Supabase not configured
+          router.push('/login?message=Please configure Supabase credentials');
+          return;
+        }
+
+        // Dynamic import to avoid build errors
+        const { supabase } = await import('@/lib/supabase');
+        
         // Get the session from the URL
         const { data: { session }, error } = await supabase.auth.getSession();
         
