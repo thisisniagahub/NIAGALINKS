@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Form from '@/components/shared/form/form';
+import SimpleForm from '@/components/shared/form/simple-form';
 import { Wand } from 'lucide-react';
 import Head from 'next/head';
 
@@ -20,7 +20,7 @@ export default function Login() {
               Start transforming your online presence✨
             </p>
           </div>
-          <Form type="login" />
+          <SimpleForm type="login" />
         </div>
       </div>
     </>

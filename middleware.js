@@ -1,10 +1,17 @@
-import { getToken } from 'next-auth/jwt';
 import { NextResponse } from 'next/server';
 
 export default async function middleware(req) {
   // Get the pathname of the request (e.g. /, /admin)
   const path = req.nextUrl.pathname;
 
+  // For now, allow all routes while we're using simple auth
+  // The authentication is handled client-side with localStorage
+  // In production, you'd want to use proper server-side auth
+  
+  // Just allow everything for development
+  return NextResponse.next();
+  
+  /* Original NextAuth code - keep for reference
   // A list of all protected pages
   const protectedPaths = [
     '/admin',
@@ -30,4 +37,5 @@ export default async function middleware(req) {
     return NextResponse.redirect(new URL('/admin', req.url));
   }
   return NextResponse.next();
+  */
 }

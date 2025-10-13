@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Form from '@/components/shared/form/form';
+import SimpleForm from '@/components/shared/form/simple-form';
 import { Wand } from 'lucide-react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -26,7 +26,7 @@ export default function Register() {
               Get started for free. No credit card required
             </p>
           </div>
-          <Form type="register" />
+          <SimpleForm type="register" />
         </div>
       </div>
     </>

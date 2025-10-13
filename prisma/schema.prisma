@@ -88,6 +88,24 @@ model Link {
       qrCodeData   String?
       qrCodeStyle  Json?
       
+      // Link Health Monitoring
+      healthStatus String?  // "healthy", "unhealthy", "unchecked"
+      lastHealthCheck DateTime?
+      healthDetails Json?   // {status: 200, responseTime: 1234, redirectUrl: "..."}
+      
+      // Reactions & Engagement
+      reactions Json?       // {love: 10, like: 5, star: 3, ...}
+      reactionHistory Json? // {visitorId: ["love", "star"], ...}
+      
+      // Rich Media
+      mediaType String?     // "video", "audio", "image", "embed"
+      mediaThumbnail String?
+      mediaEmbed Json?      // {url: "...", autoplay: true, controls: true}
+      
+      // Notes & Tags
+      privateNotes String?  // Private notes for link owner
+      tags String[]         // Tags for organization
+      
       // Timestamps
       createdAt   DateTime  @default(now())
       updatedAt   DateTime  @updatedAt
@@ -101,6 +119,8 @@ model Link {
       @@index(isScheduled)
       @@index(startDate)
       @@index(endDate)
+      @@index(healthStatus)
+      @@index(tags)
 }
 
 model ClickEvent {
