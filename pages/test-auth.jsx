@@ -149,9 +149,9 @@ export default function TestAuth() {
         <div className="mt-8 p-6 bg-yellow-50 border border-yellow-200 rounded-lg">
           <h3 className="text-lg font-semibold mb-2">Instructions:</h3>
           <ol className="list-decimal list-inside space-y-2 text-sm">
-            <li>Click "Create Demo Users" if no users exist</li>
+            <li>Click &quot;Create Demo Users&quot; if no users exist</li>
             <li>Go to /login and try the demo accounts</li>
-            <li>Or click "Simulate Login" to bypass login form</li>
+            <li>Or click &quot;Simulate Login&quot; to bypass login form</li>
             <li>Check browser console for any errors</li>
             <li>Press F12 and check Console tab for debug messages</li>
           </ol>

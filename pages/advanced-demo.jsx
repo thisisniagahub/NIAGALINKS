@@ -213,7 +213,7 @@ const AdvancedFeaturesDemo = () => {
 
           {/* Next Steps */}
           <div className="bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl p-8 text-white">
-            <h2 className="text-2xl font-bold mb-4">🎯 What's Next?</h2>
+            <h2 className="text-2xl font-bold mb-4">🎯 What&apos;s Next?</h2>
             <div className="grid md:grid-cols-3 gap-6">
               <div>
                 <h3 className="font-bold mb-2">Phase 2</h3>

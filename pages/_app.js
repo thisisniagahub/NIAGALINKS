@@ -8,6 +8,7 @@ import { Provider } from 'react-wrap-balancer';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Analytics } from '@vercel/analytics/react';
+import { AuthProvider } from '@/contexts/AuthContext';
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
@@ -56,11 +57,34 @@ export default function App({ Component, pageProps }) {
       />
       <Analytics />
       <QueryClientProvider client={queryClient}>
-        <Toaster toastOptions={{ duration: 2500 }} position="bottom-center" />
         <SessionProvider session={pageProps.session}>
-          <Provider>
-            <Component {...pageProps} />
-          </Provider>
+          <AuthProvider>
+            <Toaster
+              toastOptions={{
+                duration: 2500,
+                style: {
+                  background: '#363636',
+                  color: '#fff',
+                },
+                success: {
+                  iconTheme: {
+                    primary: '#10b981',
+                    secondary: '#fff',
+                  },
+                },
+                error: {
+                  iconTheme: {
+                    primary: '#ef4444',
+                    secondary: '#fff',
+                  },
+                },
+              }}
+              position="bottom-center"
+            />
+            <Provider>
+              <Component {...pageProps} />
+            </Provider>
+          </AuthProvider>
         </SessionProvider>
         <ReactQueryDevtools initialIsOpen={false} />
       </QueryClientProvider>

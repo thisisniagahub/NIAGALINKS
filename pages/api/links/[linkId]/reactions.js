@@ -1,4 +1,4 @@
-import prisma from '@/lib/db';
+import { db } from '@/lib/db';
 import { logger } from '@/lib/logger';
 
 export default async function handler(req, res) {
@@ -16,24 +16,37 @@ export default async function handler(req, res) {
         return res.status(404).json({ error: 'Link not found' });
       }
 
-      return res.status(200).json({ 
+      return res.status(200).json({
         reactions: link.reactions || {},
-        linkId 
+        linkId,
       });
-      
     } else if (req.method === 'POST') {
       const { reactionType, action } = req.body;
-      
+
       // Get visitor ID from session or create anonymous ID
-      const visitorId = req.cookies.visitorId || `anon-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-      
+      const visitorId =
+        req.cookies.visitorId ||
+        `anon-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+
       // Set visitor cookie if not present
       if (!req.cookies.visitorId) {
-        res.setHeader('Set-Cookie', `visitorId=${visitorId}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax`);
+        res.setHeader(
+          'Set-Cookie',
+          `visitorId=${visitorId}; Path=/; Max-Age=${
+            60 * 60 * 24 * 365
+          }; SameSite=Lax`
+        );
       }
 
       // Validate reaction type
-      const validReactions = ['love', 'like', 'star', 'sparkles', 'fire', 'rocket'];
+      const validReactions = [
+        'love',
+        'like',
+        'star',
+        'sparkles',
+        'fire',
+        'rocket',
+      ];
       if (!validReactions.includes(reactionType)) {
         return res.status(400).json({ error: 'Invalid reaction type' });
       }
@@ -41,7 +54,7 @@ export default async function handler(req, res) {
       // Get current link data
       const link = await prisma.link.findUnique({
         where: { id: linkId },
-        select: { 
+        select: {
           reactions: true,
           reactionHistory: true,
         },
@@ -53,10 +66,10 @@ export default async function handler(req, res) {
 
       const reactions = link.reactions || {};
       const history = link.reactionHistory || {};
-      
+
       // Track unique visitors per reaction type
       const visitorReactions = history[visitorId] || [];
-      
+
       if (action === 'add') {
         // Add reaction
         if (!visitorReactions.includes(reactionType)) {
@@ -67,11 +80,14 @@ export default async function handler(req, res) {
         // Remove reaction
         const index = visitorReactions.indexOf(reactionType);
         if (index > -1) {
-          reactions[reactionType] = Math.max(0, (reactions[reactionType] || 0) - 1);
+          reactions[reactionType] = Math.max(
+            0,
+            (reactions[reactionType] || 0) - 1
+          );
           visitorReactions.splice(index, 1);
         }
       }
-      
+
       // Update history
       if (visitorReactions.length > 0) {
         history[visitorId] = visitorReactions;
@@ -96,21 +112,20 @@ export default async function handler(req, res) {
         visitorId,
       });
 
-      return res.status(200).json({ 
+      return res.status(200).json({
         success: true,
         reactions,
         userReactions: visitorReactions,
       });
-      
     } else {
       res.setHeader('Allow', ['GET', 'POST']);
       return res.status(405).json({ error: 'Method not allowed' });
     }
   } catch (error) {
     logger.error('Reaction API error:', error);
-    return res.status(500).json({ 
+    return res.status(500).json({
       error: 'Failed to process reaction',
-      details: error.message 
+      details: error.message,
     });
   }
 }

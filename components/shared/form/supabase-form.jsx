@@ -187,7 +187,7 @@ export default function SupabaseForm({ type = 'login' }) {
       {/* Supabase Setup Help */}
       <div className="mt-4 rounded-md bg-amber-50 border border-amber-200 p-3">
         <p className="text-xs text-amber-800">
-          <strong>First time?</strong> Click "Try Demo Account" to test the app instantly!
+          <strong>First time?</strong> Click &quot;Try Demo Account&quot; to test the app instantly!
         </p>
         <p className="text-xs text-amber-700 mt-1">
           To use your own account, set up Supabase (free) - check SUPABASE_SETUP.md

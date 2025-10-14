@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Link2, BarChart, CircleDot, Settings2 } from 'lucide-react';
+import { Link2, BarChart, CircleDot, Settings2, Palette } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import UserAccountNavDesktop from '@/components/utils/usernavbutton-desktop';
 import ShareButton from '@/components/utils/share-button';
@@ -8,6 +8,7 @@ import SiteHeader from './main-nav';
 import ShareModal from '@/components/shared/modals/share-modal';
 import React from 'react';
 import { NiagaLinksModernLogo } from '@/components/utils/niagalinks-logo';
+import DarkModeToggle from '@/components/shared/DarkModeToggle';
 
 const items = [
   {
@@ -15,13 +16,16 @@ const items = [
     href: '/admin',
     icon: <Link2 color="black" size={18} />,
   },
-
+  {
+    title: 'Templates',
+    href: '/templates',
+    icon: <Palette size={18} />,
+  },
   {
     title: 'Customize',
     href: '/admin/customize',
     icon: <CircleDot size={18} />,
   },
-
   {
     title: 'Analytics',
     href: '/admin/analytics',
@@ -63,7 +67,8 @@ const Navbar = ({ showName = false, isHomePage = true }) => {
             </div>
           </div>
 
-          <div className="flex items-center">
+          <div className="flex items-center gap-3">
+            <DarkModeToggle />
             {session.status === 'authenticated' && (
               <div className="flex items-center gap-2">
                 <Dialog.Root>

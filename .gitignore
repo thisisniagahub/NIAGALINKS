@@ -38,3 +38,33 @@ next-env.d.ts
 # vscode
 /vscode
 
+
+.gemini/
+gha-creds-*.json
+
+# Logs
+logs/
+*.log
+error.log
+combined.log
+access.log
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# OS files  
+Thumbs.db
+
+# Cache
+.eslintcache
+.cache/
+
+# Test artifacts
+test-results/
+playwright-report/
+
+# Environment files
+.env.production
+.env.test

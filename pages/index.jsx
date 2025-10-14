@@ -38,24 +38,24 @@ const Home = () => {
         />
         <meta
           property="og:image"
-          itemprop="image"
+          itemProp="image"
           content="https://niagalinks.vercel.app/og.png"
         />
         <meta
           property="og:image"
-          itemprop="image"
+          itemProp="image"
           content="https://niagalinks.me/og.png"
         />
         <meta
           property="og:image"
-          itemprop="image"
+          itemProp="image"
           content="https://www.niagalinks.me/og.png"
         />
 
         {/* <!-- Twitter Card meta tags --> */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@urdadx" />
-        <meta name="twitter:creator" content="@urdadx" />
+        <meta name="twitter:site" content="@NiagaHub" />
+        <meta name="twitter:creator" content="@NiagaHub" />
         <meta
           property="twitter:domain"
           content="https://librelinks.vercel.app/"
@@ -252,14 +252,14 @@ const Home = () => {
                 className="hover:text-emerald-500"
                 target="_blank"
                 rel="noopener noreferrer"
-                href="https://twitter.com/NerdyProgramme2"
+                href="https://twitter.com/NiagaHub"
               >
-                @urdadx
+                @NiagaHub
               </a>
             </h2>
             <div className="flex items-center gap-4 justify-center mt-4">
               <a
-                href="https://x.com/NerdyProgramme2"
+                href="https://twitter.com/NiagaHub"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="twitter logo"
@@ -267,7 +267,7 @@ const Home = () => {
                 <TwitterIcon color="white" />
               </a>
               <a
-                href="https://github.com/urdadx"
+                href="https://github.com/thisisniagahub"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="github logo"
@@ -275,10 +275,10 @@ const Home = () => {
                 <GithubIcon color="white" />
               </a>
               <a
-                href="https://urdadx.vercel.app/"
+                href="https://niagahub.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="insta logo"
+                aria-label="website logo"
               >
                 <GlobeIcon color="white" />
               </a>

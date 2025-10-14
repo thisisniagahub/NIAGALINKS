@@ -25,7 +25,7 @@ const TemplateGallery = ({ onApplyTemplate, currentTemplate }) => {
 
   useEffect(() => {
     filterTemplates();
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, searchQuery, filterTemplates]);
 
   const filterTemplates = () => {
     let filtered = templates;

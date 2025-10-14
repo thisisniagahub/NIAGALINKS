@@ -3,10 +3,10 @@ import { db } from '@/lib/db';
 import { errorHandler, ValidationError } from '@/lib/utils/errorHandler';
 import { linkSchema } from '@/lib/validators/schemas';
 import { generalLimiter } from '@/lib/middleware/rateLimiter';
-import {
+import cache, {
   cacheMiddleware,
-  linksCacheKey,
   invalidateLinksCache,
+  CACHE_KEYS,
 } from '@/lib/middleware/cache';
 import logger from '@/lib/logger';
 
@@ -90,7 +90,7 @@ export default async function handler(req, res) {
         },
       });
 
-      // Invalidate cache
+      // Invalidate related caches
       await invalidateLinksCache(currentUser.id);
 
       logger.info({
@@ -118,9 +118,10 @@ export default async function handler(req, res) {
         });
       }
 
-      // Apply caching middleware
+      // Apply enhanced caching middleware with custom key
+      const cacheKey = `${CACHE_KEYS.LINKS}:${userId}`;
       await new Promise((resolve, reject) => {
-        cacheMiddleware(linksCacheKey, 300)(req, res, (err) => {
+        cacheMiddleware(cacheKey, 300)(req, res, (err) => {
           if (err) reject(err);
           else resolve();
         });
@@ -226,7 +227,7 @@ export default async function handler(req, res) {
         )
       );
 
-      // Invalidate cache
+      // Invalidate related caches
       await invalidateLinksCache(currentUser.id);
 
       logger.info({

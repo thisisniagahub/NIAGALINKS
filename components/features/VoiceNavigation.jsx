@@ -272,12 +272,12 @@ const VoiceNavigation = ({ links, onLinkClick }) => {
           
           {transcript && (
             <div className="text-sm text-gray-600 italic">
-              "{transcript}"
+              &quot;{transcript}&quot;
             </div>
           )}
           
           <div className="mt-2 text-xs text-gray-500">
-            Say "help" for commands
+            Say &quot;help&quot; for commands
           </div>
         </div>
       )}
@@ -299,18 +299,18 @@ const VoiceNavigation = ({ links, onLinkClick }) => {
             <div className="border-l-4 border-blue-500 pl-3 py-1">
               <div className="font-medium text-sm">Navigation</div>
               <div className="text-xs text-gray-600">
-                "Open [link name]" - Opens specific link<br/>
-                "List all links" - Hear all available links<br/>
-                "Read bio" - Read the profile bio
+                &quot;Open [link name]&quot; - Opens specific link<br/>
+                &quot;List all links&quot; - Hear all available links<br/>
+                &quot;Read bio&quot; - Read the profile bio
               </div>
             </div>
             
             <div className="border-l-4 border-green-500 pl-3 py-1">
               <div className="font-medium text-sm">Control</div>
               <div className="text-xs text-gray-600">
-                "Help" - Show available commands<br/>
-                "Stop" or "Cancel" - Stop listening<br/>
-                "What can you do" - Hear capabilities
+                &quot;Help&quot; - Show available commands<br/>
+                &quot;Stop&quot; or &quot;Cancel&quot; - Stop listening<br/>
+                &quot;What can you do&quot; - Hear capabilities
               </div>
             </div>
             

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from './link';
 import useCurrentUser from '@/hooks/useCurrentUser';
+import BulkOperations from '@/components/features/BulkOperations';
 import {
   DndContext,
   closestCenter,
@@ -92,6 +93,16 @@ const LinksEditor = () => {
           </Dialog.Trigger>
           <AddLinkModal />
         </Dialog.Root>
+        
+        {/* Bulk Operations */}
+        {!isLoading && userLinks?.length > 0 && (
+          <div className="mt-6">
+            <BulkOperations 
+              links={userLinks}
+              onUpdate={() => queryClient.invalidateQueries(['links', currentUser?.id])}
+            />
+          </div>
+        )}
 
         <div className="my-10">
           {!isLoading

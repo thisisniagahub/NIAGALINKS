@@ -12,9 +12,9 @@ const Footer = () => {
           <Link
             className="text-blue-800"
             target="_blank"
-            href="https://twitter.com/NerdyProgramme2"
+            href="https://twitter.com/NiagaHub"
           >
-            @urdadx
+            @NiagaHub
           </Link>
         </p>
       </footer>

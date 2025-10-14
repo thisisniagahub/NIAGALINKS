@@ -2,12 +2,13 @@ import {useRouter} from 'next/router';
 import Preview from '../shared/profile-preview/preview';
 import PreviewBtn from '../shared/profile-preview/preview-btn';
 import Navbar from './navbar/navbar';
+import ErrorBoundary from '../shared/ErrorBoundary';
 
 const Layout = ({children}) => {
   const router = useRouter();
 
   return (
-    <>
+    <ErrorBoundary>
       <section className="fixed overflow-hidden">
         <Navbar showName={false} isHomePage={false} />
         <main className="bg-[#F9FAFB] flex flex-row h-screen z-0 ">
@@ -21,7 +22,7 @@ const Layout = ({children}) => {
           <PreviewBtn />
         </main>
       </section>
-    </>
+    </ErrorBoundary>
   );
 };
 

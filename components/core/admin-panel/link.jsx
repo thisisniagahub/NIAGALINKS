@@ -9,6 +9,7 @@ import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { ArchiveSVG } from '@/components/utils/archive-svg';
 import TooltipWrapper from '@/components/utils/tooltip';
+import { useState } from 'react';
 
 const LinkCard = (props) => {
   const { attributes, listeners, setNodeRef, transform, transition } =
@@ -22,6 +23,8 @@ const LinkCard = (props) => {
   };
 
   const apexDomain = getApexDomain(props.url);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageErrored, setImageErrored] = useState(false);
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(props.url);
@@ -43,15 +46,30 @@ const LinkCard = (props) => {
           <GripVertical color="grey" size={17} />
         </div>
         {!props.archived ? (
-          <Image
-            src={`${GOOGLE_FAVICON_URL}${apexDomain}`}
-            alt={apexDomain}
-            className="h-8 w-8 blur-0 rounded-full sm:h-10 sm:w-10"
-            unoptimized
-            width={20}
-            height={20}
-            priority
-          />
+          <div className="relative h-8 w-8 sm:h-10 sm:w-10">
+            {!imageLoaded && (
+              <div className="absolute inset-0 bg-gray-200 rounded-full animate-pulse" style={{ width: 20, height: 20 }} />
+            )}
+            <Image
+              src={`${GOOGLE_FAVICON_URL}${apexDomain}`}
+              alt={apexDomain}
+              className={`h-8 w-8 blur-0 rounded-full sm:h-10 sm:w-10 ${imageLoaded ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}
+              unoptimized
+              width={20}
+              height={20}
+              priority={false} // Change from priority to false to avoid loading all at once
+              onLoad={() => setImageLoaded(true)}
+              onError={() => {
+                setImageLoaded(true);
+                setImageErrored(true);
+              }}
+            />
+            {imageErrored && (
+              <div className="absolute inset-0 flex items-center justify-center bg-gray-200 rounded-full text-xs text-gray-500">
+                {apexDomain.charAt(0).toUpperCase()}
+              </div>
+            )}
+          </div>
         ) : (
           <TooltipWrapper
             title="This link has been archived by you"

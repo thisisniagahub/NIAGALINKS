@@ -19,6 +19,8 @@ import useMediaQuery from '@/hooks/use-media-query';
 import { signOut } from 'next-auth/react';
 import Head from 'next/head';
 import BioGenerator from '@/components/ai/BioGenerator';
+import { DarkModeToggleWithLabel } from '@/components/shared/DarkModeToggle';
+import Footer from '@/components/layout/footer/footer';
 
 const Settings = () => {
   const { data: currentUser } = useCurrentUser();
@@ -207,6 +209,16 @@ const Settings = () => {
               </AlertDialog.Root>
             </div>
           </div>
+
+          {/* Dark Mode Toggle */}
+          <div className="max-w-[690px] mx-auto my-10">
+            <h3 className="text-xl font-semibold mb-4">Appearance</h3>
+            <div className="w-full h-auto border bg-white rounded-lg p-6">
+              <DarkModeToggleWithLabel />
+            </div>
+          </div>
+
+          <Footer />
           {isMobile ? (
             <div className="h-[100px] mb-24" />
           ) : (

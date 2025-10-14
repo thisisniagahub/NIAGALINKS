@@ -14,6 +14,7 @@ import useLinks from '@/hooks/useLinks';
 import Script from 'next/script';
 import { SocialCards } from '@/components/core/user-profile/social-cards';
 import Head from 'next/head';
+import ProfileSkeleton from '@/components/utils/profile-skeleton';
 
 const ProfilePage = () => {
   const { query } = useRouter();
@@ -74,7 +75,7 @@ const ProfilePage = () => {
   }, [fetchedUser, userLinks]);
 
   if (isUserLoading) {
-    return <Loader message={'Loading...'} bgColor="black" textColor="black" />;
+    return <ProfileSkeleton />;
   }
 
   if (!fetchedUser?.id) {

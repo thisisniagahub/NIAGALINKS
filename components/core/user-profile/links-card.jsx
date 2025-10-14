@@ -1,8 +1,11 @@
 import Image from 'next/image';
+import { useState } from 'react';
 
 const LinkCard = (props) => {
   const isTransparent = props.buttonStyle.includes('bg-transparent');
   const hasShadowProp = props.buttonStyle.includes('shadow');
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageErrored, setImageErrored] = useState(false);
 
   const style = {
     background: isTransparent ? 'transparent' : props.theme.secondary,
@@ -21,16 +24,31 @@ const LinkCard = (props) => {
       style={style}
     >
       <div className="flex text-center w-full">
-        <div className="w-10 h-10">
-          {props.image && (
-            <Image
-              className="rounded-full"
-              alt={props.title}
-              src={props.image}
-              width={40}
-              height={40}
-            />
-          )}
+        <div className="w-10 h-10 relative">
+          {props.image && !imageErrored ? (
+            <>
+              {!imageLoaded && (
+                <div className="absolute inset-0 bg-gray-200 rounded-full animate-pulse" />
+              )}
+              <Image
+                className={`rounded-full ${imageLoaded ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}
+                alt={props.title}
+                src={props.image}
+                width={40}
+                height={40}
+                onLoad={() => setImageLoaded(true)}
+                onError={() => {
+                  setImageLoaded(true);
+                  setImageErrored(true);
+                }}
+                unoptimized // Next.js optimization sometimes conflicts with our loading patterns
+              />
+            </>
+          ) : props.image && imageErrored ? (
+            <div className="flex items-center justify-center w-full h-full bg-gray-200 rounded-full">
+              <span className="text-xs text-gray-500">No Image</span>
+            </div>
+          ) : null}
         </div>
         <h2
           style={{ color: props.theme.accent }}

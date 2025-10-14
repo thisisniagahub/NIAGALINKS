@@ -22,6 +22,7 @@ model User {
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
   links          Link[]
+  categories     Category[]
   linksLocation String?   @default("top")
   themePalette   Json?     @default("{\"name\": \"Light\", \"palette\": [\"#FFFFFF\", \"#F2F2F2\", \"#1F2937\", \"#6170F8\"]}")
   buttonStyle    String    @default("rounded-md")
@@ -31,8 +32,18 @@ model User {
   qrCodeStyle    Json?     @default("{\"fgColor\": \"#000000\", \"bgColor\": \"#FFFFFF\", \"logo\": null}")
   customDomain   String?
   isPremium      Boolean   @default(false)
+  
+  // Soft delete
+  deletedAt      DateTime?
 
   @@unique([handle, email])
+  
+  // Additional indexes for better query performance
+  @@index(totalViews) // For popularity-based queries
+  @@index(createdAt) // For chronological queries
+  @@index(isPremium) // For premium user queries
+  @@index([handle, deletedAt]) // For handle-based queries with soft delete consideration
+  @@index([email, deletedAt]) // For email-based queries with soft delete consideration
 }
 
 
@@ -115,12 +126,20 @@ model Link {
       
       clickEvents ClickEvent[]
       
+      // Existing indexes
       @@index(userId)
       @@index(isScheduled)
       @@index(startDate)
       @@index(endDate)
       @@index(healthStatus)
       @@index(tags)
+      
+      // Additional indexes for better query performance
+      @@index([userId, order]) // For ordered link queries by user
+      @@index([userId, archived]) // For active link queries by user
+      @@index([url]) // For duplicate URL checks
+      @@index(createdAt) // For chronological queries
+      @@index([userId, createdAt]) // For user's chronological queries
 }
 
 model ClickEvent {
@@ -141,10 +160,40 @@ model ClickEvent {
   
   timestamp   DateTime @default(now())
   
+  // Existing indexes
   @@index(linkId)
   @@index(timestamp)
   @@index(country)
   @@index(device)
+  
+  // Additional indexes for better analytics query performance
+  @@index([linkId, timestamp]) // For time-series analytics on specific links
+  @@index([timestamp, isUnique]) // For unique vs non-unique click queries over time
+  @@index([linkId, isUnique]) // For unique click counts per link
+  @@index([country, timestamp]) // For geographic analytics over time
+  @@index([device, timestamp]) // For device analytics over time
+  @@index([linkId, country]) // For geographic distribution per link
+  @@index([linkId, device]) // For device distribution per link
+}
+
+model Category {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  icon        String?  @default("📁")
+  color       String?  @default("#3B82F6")
+  order       Int      @default(0)
+  description String?
+  visibility  String   @default("public") // "public", "private", "shared"
+  
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index(userId)
+  @@index([userId, order])
+  @@index(visibility)
 }
 
 
